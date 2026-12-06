@@ -7,10 +7,10 @@ date: 2026-12-06 00:10:00 -0500
 permalink: /news/business-equipment-shop/
 description: Choose the models and quantities for your project, then send one list to Peter for pricing and availability.
 ---
-A camera upgrade often needs more than a camera. The switch may need another powered port, the recorder may need room for more footage, and the network closet may need battery backup. The new Diamond Tech shop lets you put those pieces on one request.
+Replacing a workstation usually means checking more than the computer. Will the new laptop drive both existing monitors? Can one USB-C cable provide enough power? Diamond Tech’s equipment shop brings laptops, desktops, docks, displays and battery backups into one quote request.
 
-Search by part number if you know the model, or browse by the job the equipment does. Add your quantities, then send the list with your project details. A note like “four exterior entrances, existing UniFi recorder, installation in Warren” gives Peter a place to start checking compatibility.
+Search by manufacturer part number or browse by equipment type. The PC listings show the processor, memory and storage so you can compare configurations. Refurbished desktops are labeled in the catalog.
 
-Peter will confirm the equipment, current pricing and lead time with you before an order is placed. If the part you need is missing, include its model number in your message.
+Add your quantities and tell Peter what the equipment needs to do. “Six office laptops, two monitors per desk, with our existing displays” gives him enough information to check compatibility, current pricing and lead time.
 
 [Browse the equipment shop](/shop/)
