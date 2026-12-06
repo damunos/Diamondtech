@@ -42,6 +42,7 @@
     request.hidden = !list.size;
     document.querySelector('#empty-quote').hidden = Boolean(list.size);
     quickLink.textContent = 'Your quote (' + total + ')';
+    quickLink.classList.toggle('has-items', total > 0);
     if (new URLSearchParams(location.search).has('item')) {
       history.replaceState(null, '', location.pathname + (list.size ? '?' + query : '') + location.hash);
     }
@@ -67,6 +68,10 @@
       const input = document.createElement('input');
       Object.assign(input, { type: 'number', min: '1', max: '999', step: '1', value: String(quantity) });
       input.setAttribute('aria-label', 'Quantity for ' + name.textContent);
+      input.addEventListener('input', () => {
+        const next = Number(input.value);
+        if (validQuantity(next)) { list.set(model, next); saveList(); }
+      });
       input.addEventListener('change', () => {
         const next = Number(input.value);
         if (!validQuantity(next)) {

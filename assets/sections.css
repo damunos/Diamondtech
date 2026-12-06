@@ -101,3 +101,9 @@ code { font: .89rem Consolas, monospace; overflow-wrap: anywhere; }
   .inquiry-form .button { width: 100%; }
   .header-inner nav { column-gap: .9rem; }
 }
+
+@media(max-width: 50rem) {
+  .mobile-quote.has-items { position: fixed; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 4; padding: .65rem 1rem; border-radius: .3rem; background: #16171b; color: #fff; box-shadow: 0 .15rem .7rem #0003; text-decoration: none; }
+  .shop-layout:has(.has-items) { padding-bottom: 5rem; }
+  .shop-layout:has(#quote:target) .mobile-quote.has-items { position: static; color: #a11b2b; background: transparent; padding: 0; box-shadow: none; text-decoration: underline; }
+}
