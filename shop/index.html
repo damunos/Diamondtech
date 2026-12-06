@@ -1,0 +1,39 @@
+---
+layout: diamond
+title: Business equipment shop
+description: Build a quote for business networking, Wi-Fi, cameras, power protection, office peripherals and meeting room equipment.
+---
+<div class="shop-hero"><div class="wrap"><div><p class="eyebrow"><span class="rule"></span>Diamond Tech Solutions</p><h1>Business equipment<span class="red">.</span></h1><p>Build a list for your office or next installation. Peter will confirm compatibility, pricing and lead time before you order.</p></div></div></div>
+<div class="wrap shop-layout">
+  <section id="catalog" aria-labelledby="catalog-heading">
+    <div class="heading-row"><h2 id="catalog-heading">Equipment catalog</h2><a href="#quote" class="mobile-quote" hidden>View quote</a></div>
+    {% assign categories = site.data.equipment | map: "category" | uniq %}
+    <div class="catalog-controls" hidden>
+      <label>Search equipment<input type="search" id="catalog-search" placeholder="Product, brand or model number"></label>
+      <label>Category<select id="catalog-category"><option value="">All categories</option>{% for category in categories %}<option>{{ category | escape }}</option>{% endfor %}</select></label>
+    </div>
+    <p id="catalog-count" class="results" role="status">{{ site.data.equipment.size }} products</p>
+    <noscript><p>To request pricing, include the model numbers and quantities in the <a href="/contact/">contact form</a>.</p></noscript>
+    <div class="catalog-groups">
+      {% for category in categories %}<section class="catalog-group" data-group="{{ category | escape }}">
+        <h3>{{ category | escape }}</h3>
+        {% assign products = site.data.equipment | where: "category", category %}
+        {% for product in products %}<article class="product" data-model="{{ product.model | escape }}" data-brand="{{ product.brand | escape }}">
+          <div><p class="product-meta">{{ product.brand | escape }} <span> / </span> <code>{{ product.model | escape }}</code></p><h4>{{ product.name | escape }}</h4>
+          <p class="product-detail">{{ product.detail | escape }}</p></div>
+          <button class="add-product" type="button" hidden aria-label="Add {{ product.name | escape }} to quote">Add to quote</button>
+        </article>{% endfor %}
+      </section>{% endfor %}
+    </div>
+    <div class="no-results" hidden><p>No equipment matches your search.</p><button type="button" id="reset-search" class="simple-link">Clear filters</button></div>
+  </section>
+  <aside id="quote" class="quote-panel" aria-labelledby="quote-heading">
+    <p class="eyebrow"><span class="rule"></span>Project list</p><h2 id="quote-heading">Your quote</h2>
+    <p id="empty-quote">Add the equipment you need. You can set quantities here.</p>
+    <ul id="selected-products"></ul>
+    <a id="request-quote" class="button primary" href="/contact/?topic=Equipment%20quote" hidden>Request pricing</a>
+    <p class="quote-help">Need a different model or help choosing? <a href="/contact/?topic=Equipment%20quote">Ask Peter</a>.</p>
+  </aside>
+</div>
+<p id="shop-update" class="sr-only" role="status"></p>
+<script src="/assets/shop.js" defer></script>

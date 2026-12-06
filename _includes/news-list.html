@@ -1,0 +1,4 @@
+{% assign articles = site.posts | where: "section", "News" %}
+{% for story in articles limit: include.limit %}
+<article class="story"><p class="story-meta"><time datetime="{{ story.date | date_to_xmlschema }}">{{ story.date | date: "%b %-d, %Y" }}</time> · {{ story.topic | escape }}</p><h3><a href="{{ story.url | relative_url }}">{{ story.title | escape }}</a></h3><p>{{ story.description | escape }}</p></article>
+{% endfor %}

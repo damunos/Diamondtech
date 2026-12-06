@@ -4,7 +4,7 @@ title: "Business Technology Articles"
 description: "Peter Karousis writes about cybersecurity, software choices, and everyday AI tools for small businesses in the Mahoning Valley."
 permalink: /blog/
 ---
-<p><a href="/">Diamond Tech Solutions home</a></p>
+<p><a href="/">Diamond Tech Solutions home</a> · <a href="/news/">Diamond Tech news</a> · <a href="/shop/">Equipment shop</a></p>
 <h1>Diamond Tech Blog</h1>
 <ul>
   {% for post in site.posts %}

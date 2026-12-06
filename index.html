@@ -1,3 +1,6 @@
+---
+layout: none
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -50,6 +53,7 @@
   <meta property="og:image" content="https://diamondtech.us/assets/Images/network-switch.jpg">
   <link rel="icon" href="assets/Images/diamond-mark.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/assets/sections.css">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G9M6FTP5R7"></script>
   <script>
@@ -61,18 +65,7 @@
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Diamond Tech Solutions home">
-        <img src="assets/Images/diamond-mark.png" width="160" height="131" alt="">
-        <span class="wordmark">DIAMOND<span>TECH SOLUTIONS</span></span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#services">Services</a><a href="#about">About</a><a href="#credentials">Credentials</a><a href="/blog/">Blog</a>
-      </nav>
-      <a class="header-contact" href="#contact">Get in touch</a>
-    </div>
-  </header>
+  {% include site-header.html %}
   <main id="main">
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="hero-media" aria-hidden="true">
@@ -107,7 +100,7 @@
             </summary>
             <div class="service-detail">
               <p>Opening a location or replacing an unreliable circuit? Send your service address, current provider, and what happens when the connection drops.</p>
-              <a href="mailto:peter@diamondtech.us?subject=Business%20internet%20availability&amp;body=Service%20address%3A%0ACurrent%20provider%20(if%20any)%3A%0AWhat%20I%20need%20from%20the%20connection%3A">Check options at my address</a>
+              <a href="/contact/?topic=Business%20internet">Check options at my address</a>
               <p class="service-guide"><a href="/services/business-internet/">Compare business internet and backup connections</a></p>
             </div>
           </details>
@@ -119,7 +112,7 @@
             </summary>
             <div class="service-detail">
               <p>Plan number transfers, call routing, voicemail, and desk or mobile phones. For a quote, start with your locations and how many people answer calls.</p>
-              <a href="mailto:peter@diamondtech.us?subject=Business%20phone%20system&amp;body=Locations%3A%0ANumber%20of%20users%3A%0AHow%20calls%20should%20be%20handled%3A">Discuss my phone system</a>
+              <a href="/contact/?topic=Business%20phones">Discuss my phone system</a>
             </div>
           </details>
           <details id="business-mobile" class="service">
@@ -130,7 +123,7 @@
             </summary>
             <div class="service-detail">
               <p>Compare coverage where your team works, review data use, and plan the move from your current carrier. Include the line count and ZIP codes that matter most.</p>
-              <a href="mailto:peter@diamondtech.us?subject=Business%20mobile%20plan%20review&amp;body=Number%20of%20lines%3A%0AWork%20locations%20or%20ZIP%20codes%3A%0ACurrent%20carrier%20and%20concerns%3A">Compare mobile plans</a>
+              <a href="/contact/?topic=Business%20mobile">Compare mobile plans</a>
             </div>
           </details>
           <details id="it-support" class="service">
@@ -141,7 +134,7 @@
             </summary>
             <div class="service-detail">
               <p>Bring a recurring help-desk issue, a mailbox move, or plans for a new office. We can map out the equipment, accounts, and people involved.</p>
-              <a href="mailto:peter@diamondtech.us?subject=IT%20support%20and%20networking&amp;body=What%20I%20need%20help%20with%3A%0ANumber%20of%20users%20or%20locations%3A%0ATimeline%3A">Discuss an IT project</a>
+              <a href="/contact/?topic=IT%20support%20%26%20networks">Discuss an IT project</a>
               <p class="service-guide"><a href="/services/it-support-microsoft-365/">Explore IT support and Microsoft 365 services</a></p>
             </div>
           </details>
@@ -153,7 +146,7 @@
             </summary>
             <div class="service-detail">
               <p>Review account access, multifactor authentication, endpoint protection, and how you would restore your files after an outage.</p>
-              <a href="mailto:peter@diamondtech.us?subject=Small%20business%20security%20review&amp;body=Systems%20or%20accounts%20to%20review%3A%0ANumber%20of%20users%3A%0AMy%20main%20concern%3A">Request a security review</a>
+              <a href="/contact/?topic=Cybersecurity%20%26%20backup">Request a security review</a>
             </div>
           </details>
           <details id="automation" class="service">
@@ -164,7 +157,7 @@
             </summary>
             <div class="service-detail">
               <p>Start with one repetitive task. Walk through what triggers it, where the information goes, and which steps still need a person’s judgment.</p>
-              <a href="mailto:peter@diamondtech.us?subject=Workflow%20automation%20project&amp;body=A%20task%20we%20repeat%3A%0ASoftware%20we%20use%3A%0AHow%20often%20we%20do%20it%3A">Walk through a workflow</a>
+              <a href="/contact/?topic=Automation%20%26%20private%20AI">Walk through a workflow</a>
             </div>
           </details>
         </div>
@@ -238,18 +231,8 @@
       </div>
     </section>
 
-    <section class="contact section" id="contact" aria-labelledby="contact-heading">
-      <div class="wrap contact-grid">
-        <div>
-          <p class="eyebrow"><span class="rule"></span>Contact</p>
-          <h2 id="contact-heading">Let’s talk about<br>your project<span class="red">.</span></h2>
-        </div>
-        <div class="contact-links">
-          <div><span>Call Peter</span><a href="tel:+13309806505">(330) 980-6505</a></div>
-          <div><span>Email Peter</span><a href="mailto:peter@diamondtech.us">peter@diamondtech.us</a></div>
-        </div>
-      </div>
-    </section>
+    <section class="section home-news" aria-labelledby="latest-news"><div class="wrap"><div class="heading-row"><h2 id="latest-news">Latest news</h2><a class="text-link" href="/news/">All news</a></div><div class="story-grid">{% include news-list.html limit=2 %}</div></div></section>
+    <section class="contact section" id="contact" aria-labelledby="contact-heading">{% include inquiry-section.html level="h2" %}</section>
   </main>
   <footer><div class="wrap footer-inner"><span>© Diamond Tech Solutions</span><span>Warren, Ohio</span></div></footer>
   <script>

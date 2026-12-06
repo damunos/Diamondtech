@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | Diamond Tech Solutions</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  <meta property="og:title" content="{{ page.title | escape }} | Diamond Tech Solutions">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+  <meta property="og:image" content="{{ page.image | default: '/assets/Images/network-switch.jpg' | absolute_url | escape }}">
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="icon" href="/assets/Images/diamond-mark.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/sections.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G9M6FTP5R7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-G9M6FTP5R7');
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {% include site-header.html %}
+  <main id="main">{{ content }}</main>
+  <footer><div class="wrap footer-inner"><span>© Diamond Tech Solutions</span><span>Warren, Ohio</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<form id="inquiry-form" class="inquiry-form" action="https://crm.zoho.com/crm/WebToLeadForm" method="post" accept-charset="UTF-8">
+  <input type="hidden" name="xnQsjsdp" value="3f8b90f6bef746e3eb75d74965ea6676c5232188504aa97c8af618df45db425c">
+  <input type="hidden" name="zc_gad" value="">
+  <input type="hidden" name="xmIwtLD" value="35c344e23ccbc083f9fc29555c1e70d3992d1fc609751dfb36ad2a0a48d63a13281f1f1caac4d2923d09b6cd572c2d0c">
+  <input type="hidden" name="actionType" value="TGVhZHM=">
+  <input type="hidden" name="returnURL" value="https://diamondtech.us/contact/thanks/">
+  <input type="hidden" name="aG9uZXlwb3Q" value="">
+  <div class="field-pair">
+    <label>First name <small>(optional)</small><input name="First Name" autocomplete="given-name" maxlength="40"></label>
+    <label>Last name<input name="Last Name" autocomplete="family-name" maxlength="80" required></label>
+  </div>
+  <label>Company or organization<input name="Company" autocomplete="organization" maxlength="200" required></label>
+  <div class="field-pair">
+    <label>Email<input name="Email" type="email" autocomplete="email" maxlength="100" required></label>
+    <label>Phone <small>(optional)</small><input name="Phone" type="tel" autocomplete="tel" maxlength="30"></label>
+  </div>
+  <label id="topic-field" hidden>What can we help with?
+    <select id="inquiry-topic"><option>General inquiry</option><option>Equipment quote</option><option>Business internet</option><option>Business phones</option><option>Business mobile</option><option>IT support &amp; networks</option><option>Cybersecurity &amp; backup</option><option>Automation &amp; private AI</option></select>
+  </label>
+  <section class="quote-summary" id="quote-summary" hidden aria-label="Equipment included in this request"><strong>Equipment in this request</strong><ul id="quote-lines"></ul><a href="/shop/#quote">Edit equipment list</a></section>
+  <label><span id="message-label">How can Peter help?</span><textarea id="inquiry-message" name="Description" rows="5" required maxlength="12000" placeholder="Tell us what you’re working on, where you need help, and any deadline."></textarea></label>
+  <p class="form-note">Please leave out passwords and payment details.</p>
+  <button class="button primary" type="submit">Send inquiry</button>
+</form>

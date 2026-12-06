@@ -6,6 +6,9 @@ permalink: /sitemap.xml
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{{ '/' | absolute_url | xml_escape }}</loc></url>
   <url><loc>{{ '/blog/' | absolute_url | xml_escape }}</loc></url>
+  <url><loc>{{ '/news/' | absolute_url | xml_escape }}</loc></url>
+  <url><loc>{{ '/shop/' | absolute_url | xml_escape }}</loc></url>
+  <url><loc>{{ '/contact/' | absolute_url | xml_escape }}</loc></url>
   {% assign services = site.pages | where: "layout", "service" %}
   {% for item in services %}
   <url><loc>{{ item.url | absolute_url | xml_escape }}</loc></url>
