@@ -7,6 +7,9 @@ layout: null
   const params = new URLSearchParams(location.search);
   const topic = form.querySelector('#inquiry-topic');
   const message = form.querySelector('#inquiry-message');
+  const submit = form.querySelector('[type="submit"]');
+  const status = form.querySelector('#inquiry-status');
+  let submitting = false;
   const equipment = {{ site.data.equipment | jsonify }};
   const models = new Map(equipment.map(item => [item.model, item]));
   const requested = new Map();
@@ -36,9 +39,45 @@ layout: null
     summary.hidden = false;
     summary.querySelector('a').href = '/shop/?' + edit + '#quote';
     form.querySelector('#message-label').textContent = 'Project notes (optional)';
-    form.querySelector('[type="submit"]').textContent = 'Send quote request';
+    submit.textContent = 'Send quote request';
     message.required = false;
   }
+  const submitLabel = submit.textContent;
+  form.addEventListener('submit', event => {
+    if (submitting) {
+      event.preventDefault();
+      return;
+    }
+    // Native required validation accepts spaces. Trim before checking again.
+    for (const field of form.querySelectorAll('input:not([type="hidden"]), textarea')) {
+      field.value = field.value.trim();
+    }
+    if (!form.reportValidity()) {
+      event.preventDefault();
+      return;
+    }
+    submitting = true;
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+    submit.setAttribute('aria-busy', 'true');
+    if (status) {
+      status.hidden = false;
+      status.textContent = 'Sending your request. Please wait for the confirmation page.';
+    }
+  });
+  function resetSubmissionState() {
+    submitting = false;
+    submit.disabled = false;
+    submit.textContent = submitLabel;
+    submit.removeAttribute('aria-busy');
+    if (status) {
+      status.hidden = true;
+      status.textContent = '';
+    }
+  }
+  // Browsers can restore a submitted page from their back/forward cache.
+  window.addEventListener('pageshow', resetSubmissionState);
+  form.addEventListener('reset', resetSubmissionState);
   form.addEventListener('formdata', event => {
     const sections = ['Topic: ' + topic.value];
     if (lines.length) sections.push('Requested equipment:\n' + lines.join('\n'));
